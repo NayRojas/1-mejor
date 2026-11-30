@@ -241,7 +241,7 @@ function render() {
       <div class="tips rise" style="animation-delay:.12s">
         <div class="tips-head"><span>${L.keys(d.tips.length)}</span><span>${L.read}</span></div>
         <ol>${d.tips.map((x, i) => `
-          <li><span class="n">${i + 1}</span><div><h3>${x.titulo}</h3><p>${x.texto}</p></div></li>`).join("")}
+          <li><span class="n">${i + 1}</span><div><h3>${x.titulo}</h3><p>${x.texto}</p>${x.ejemplo ? `<p><em>${lang === "es" ? "Ejemplo" : "Example"}:</em> ${x.ejemplo}</p>` : ""}</div></li>`).join("")}
         </ol>
         ${d.fuente ? `<div class="source">${L.inspired} <b>${d.fuente}</b></div>` : ""}
       </div>

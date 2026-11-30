@@ -19,6 +19,52 @@
    ========================================================= */
 const SEMANAS = [
   {
+    numero: 49,
+    fechas: "30 nov – 04 dic",
+    publicar: "2026-11-30",
+    color: { claro: "#1d4ed8", oscuro: "#93c5fd" },   // azul profundo: negocio
+    estilo: "glosario",                                // término, significado y ejemplo
+    soft: {
+      categoria: "Lenguaje de negocio",
+      titulo: "Entiende el negocio detrás de lo que construyes",
+      ayuda: "Opinar con argumentos en las decisiones, no solo ejecutarlas.",
+      tips: [
+        { titulo: "TAM", texto: "Mercado total: todas las personas o empresas que podrían necesitar tu producto.", ejemplo: "Todos los adultos del país que hacen pagos digitales." },
+        { titulo: "SAM", texto: "Mercado que tu producto realmente puede atender, según su alcance y sus canales.", ejemplo: "Solo quienes usan smartphone en las ciudades donde opera el servicio." },
+        { titulo: "SOM", texto: "La parte del mercado que de verdad puedes conseguir en el corto plazo.", ejemplo: "El 5% de ese mercado durante el primer año, por la competencia y el presupuesto." },
+        { titulo: "MVP", texto: "Producto mínimo viable: la versión más simple de una solución que permite comprobar si funciona con usuarios reales.", ejemplo: "En lugar de construir todo el módulo de reportes, lanzar un solo reporte descargable y medir si lo usan." },
+        { titulo: "Alcance", texto: "Lo que entra y lo que no entra en una entrega.", ejemplo: "Este sprint incluye el inicio de sesión con correo; el inicio de sesión con redes sociales queda fuera." },
+        { titulo: "Público objetivo", texto: "El grupo específico de personas para quienes se diseña el producto.", ejemplo: "Jóvenes de 18 a 25 años que hacen todo desde el celular y están empezando a comprar en línea." },
+        { titulo: "Costo de oportunidad", texto: "Lo que dejas de ganar al elegir una opción en lugar de otra.", ejemplo: "Si el equipo dedica el sprint a un rediseño visual, deja de avanzar la integración que pedía el negocio." },
+        { titulo: "KPI", texto: "Indicador clave: la medida que muestra si algo avanza hacia su objetivo.", ejemplo: "El porcentaje de usuarios que completa el registro sin abandonarlo." },
+        { titulo: "bps", texto: "Puntos básicos: una centésima de punto porcentual. 100 bps equivalen a 1%.", ejemplo: "Si una tasa sube 25 bps, pasa de 5,00% a 5,25%, no a 30%." },
+        { titulo: "Benchmark", texto: "Comparar lo que haces con un referente para saber dónde estás y qué mejorar.", ejemplo: "Antes de diseñar el registro de usuarios, revisar cómo lo resuelven otras apps." }
+      ],
+      reto: { titulo: "Pregunta por el negocio", texto: "En tu próximo refinamiento o reunión de inicio, pregunta cuál es el público objetivo y qué alcance tiene el MVP." }
+    },
+    en: {
+      fechas: "Nov 30 – Dec 04",
+      soft: {
+        categoria: "Business language",
+        titulo: "Understand the business behind what you build",
+        ayuda: "Weigh in on decisions with arguments, not just execute them.",
+        tips: [
+          { titulo: "TAM", texto: "Total addressable market: every person or company that could need your product.", ejemplo: "All adults in the country who make digital payments." },
+          { titulo: "SAM", texto: "Serviceable market: the part your product can actually serve, given its scope and channels.", ejemplo: "Only smartphone users in the cities where the service operates." },
+          { titulo: "SOM", texto: "Obtainable market: the share you can realistically win in the short term.", ejemplo: "5% of that market in the first year, given competition and budget." },
+          { titulo: "MVP", texto: "Minimum viable product: the simplest version of a solution that lets you test whether it works with real users.", ejemplo: "Instead of building the whole reports module, launch a single downloadable report and measure whether people use it." },
+          { titulo: "Scope", texto: "What is in and what is out of a delivery.", ejemplo: "This sprint includes email sign-in; social media sign-in is out of scope." },
+          { titulo: "Target audience", texto: "The specific group of people the product is designed for.", ejemplo: "18 to 25-year-olds who do everything on their phones and are starting to shop online." },
+          { titulo: "Opportunity cost", texto: "What you give up by choosing one option over another.", ejemplo: "If the team spends the sprint on a visual redesign, the integration the business asked for doesn't move forward." },
+          { titulo: "KPI", texto: "Key performance indicator: the measure that shows whether something is moving toward its goal.", ejemplo: "The percentage of users who complete sign-up without dropping off." },
+          { titulo: "bps", texto: "Basis points: one hundredth of a percentage point. 100 bps equal 1%.", ejemplo: "If a rate rises 25 bps, it goes from 5.00% to 5.25%, not to 30%." },
+          { titulo: "Benchmark", texto: "Comparing what you do with a reference to know where you stand and what to improve.", ejemplo: "Before designing user sign-up, review how other apps solve it." }
+        ],
+        reto: { titulo: "Ask about the business", texto: "In your next refinement or kickoff meeting, ask who the target audience is and what the MVP's scope is." }
+      }
+    }
+  },
+  {
     numero: 48,
     fechas: "23 – 27 nov",
     publicar: "2026-11-23",
