@@ -149,6 +149,33 @@
   .k-bar i.done::after{transform:scaleX(1)}
 
 
+
+  /* Glosario dentro del hero (solo semanas con estilo "glosario") */
+  .hero-glos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:5vw;align-content:center;align-items:start;padding-bottom:90px}
+  .hero-glos > .eyebrow,.hero-glos > .kin,.hero-glos > .help,.hero-glos > .play,.hero-glos > .past{grid-column:1}
+  .hero-glos > .gx{grid-column:2;grid-row:1 / span 6;align-self:center;padding:0;
+    background:color-mix(in srgb,var(--paper),#fff 55%);border:1px solid var(--line);border-radius:20px;padding:22px 26px 26px;
+    box-shadow:0 30px 60px -36px rgba(16,24,40,.35);opacity:0;transform:translateY(18px);transition:opacity .8s .6s,transform .9s var(--ease) .6s}
+  [data-theme="dark"] .hero-glos > .gx{background:#151b28}
+  .ready .hero-glos > .gx{opacity:1;transform:none}
+  .hero-glos .bgnum{display:none}
+  .hero-glos > .play{justify-self:start}
+  .gx-top .k-label,.gx-count{white-space:nowrap}
+  @media (max-width:420px){.gx-top .k-label{font-size:11.5px;letter-spacing:.08em}.gx-ctrl{gap:8px}.gx-pause{padding:6px 11px}}
+  .hero-glos .kin{font-size:clamp(38px,4.6vw,72px);max-width:13ch}
+  .hero-glos .help{margin-top:24px}
+  .hero-glos .gx-bars{margin:14px 0 26px}
+  .hero-glos .gx-item{grid-template-columns:1fr;gap:16px}
+  .hero-glos .gx-term{font-size:clamp(40px,4.4vw,68px)}
+  .hero-glos .gl{grid-template-columns:1fr 1fr;gap:20px}
+  .hero-glos .gx .gl-def p{font-size:clamp(18px,1.5vw,22px)}
+  .hero-glos .gx .gl-ej p{font-size:clamp(15px,1.15vw,17px)}
+  @media (max-width:1100px){.hero-glos .gl{grid-template-columns:1fr;gap:14px}}
+  @media (max-width:900px){
+    .hero-glos{display:flex;flex-direction:column;justify-content:flex-start}
+    .hero-glos > .gx{margin-top:30px;padding:18px 18px 22px}
+  }
+  html.a11y-calm .hero-glos > .gx{opacity:1!important;transform:none!important}
   /* Glosario automático: los términos pasan solos */
   .gx{padding-top:72px;padding-bottom:72px}
   .gx-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -540,7 +567,7 @@ function render() {
   const G = lang === "es" ? { n: `${n} términos`, k: `${n} términos clave`, def: "Qué significa", ej: "Ejemplo" }
                           : { n: `${n} terms`, k: `${n} key terms`, def: "What it means", ej: "Example" };
   $("#main").innerHTML = `
-    <section class="hero pad">
+    <section class="hero pad${glos ? " hero-glos" : ""}">
       <div class="bgnum" aria-hidden="true">${s.numero}</div>
       ${SEMANAS[semana].estilo === "teams" ? calMock(SEMANAS[semana]) : ""}
       <p class="eyebrow">${semana === 0 ? L.now : L.past} · <span class="cat">${d.categoria}</span></p>
@@ -557,23 +584,24 @@ function render() {
         <span class="tt" aria-label="Duración"></span>
       </button>` : ""}
       ${semana === 0 ? "" : `<p class="past">${L.pastNote}</p>`}
-      <div class="cue"><i></i>${X[lang].scroll} · ${glos ? G.n : conDatos ? (lang === "es" ? `${n} datos` : `${n} facts`) : L.keys(n)} · ${conDatos ? (lang === "es" ? "Lectura: 1 min" : "Read: 1 min") : L.read}</div>
+      ${glos ? `<div class="gx" aria-roledescription="${lang === "es" ? "carrusel" : "carousel"}" aria-label="${G.k}">
+        <div class="gx-top">
+          <p class="k-label">${G.k}</p>
+          <div class="gx-ctrl"><span class="gx-count" aria-live="off"></span>
+            <button class="gx-pause" type="button" aria-pressed="false"></button></div>
+        </div>
+        <div class="gx-bars">${d.tips.map((x, i) => `<button type="button" data-i="${i}" aria-label="${x.titulo}"><i></i></button>`).join("")}</div>
+        <div class="gx-stage">${d.tips.map((x, i) => `<article class="gx-item" data-i="${i}">
+          <h3 class="gx-term">${x.titulo}</h3>
+          <div class="gl"><div class="gl-def"><small>${G.def}</small><p>${x.texto}</p></div>${x.ejemplo ? `<div class="gl-ej"><small>${G.ej}</small><p>${x.ejemplo}</p></div>` : ""}</div>
+        </article>`).join("")}</div>
+      </div>` : ""}
+      <div class="cue"><i></i>${X[lang].scroll} · ${glos ? (lang === "es" ? "Reto de la semana" : "Challenge of the week") : conDatos ? (lang === "es" ? `${n} datos` : `${n} facts`) : L.keys(n)} · ${conDatos ? (lang === "es" ? "Lectura: 1 min" : "Read: 1 min") : L.read}</div>
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="track">${band.repeat(4)}${band.repeat(4)}</div></div>
 
-    ${glos ? `<section class="gx pad" aria-roledescription="${lang === "es" ? "carrusel" : "carousel"}" aria-label="${G.k}">
-      <div class="gx-top">
-        <p class="k-label">${G.k}</p>
-        <div class="gx-ctrl"><span class="gx-count" aria-live="off"></span>
-          <button class="gx-pause" type="button" aria-pressed="false"></button></div>
-      </div>
-      <div class="gx-bars">${d.tips.map((x, i) => `<button type="button" data-i="${i}" aria-label="${x.titulo}"><i></i></button>`).join("")}</div>
-      <div class="gx-stage">${d.tips.map((x, i) => `<article class="gx-item" data-i="${i}">
-        <h3 class="gx-term">${x.titulo}</h3>
-        <div class="gl"><div class="gl-def"><small>${G.def}</small><p>${x.texto}</p></div>${x.ejemplo ? `<div class="gl-ej"><small>${G.ej}</small><p>${x.ejemplo}</p></div>` : ""}</div>
-      </article>`).join("")}</div>
-    </section>` : `<section class="keys pad" style="height:${n * 70 + 40}svh">
+    ${glos ? "" : `<section class="keys pad" style="height:${n * 70 + 40}svh">
       <div class="keys-sticky">
         <div class="k-left">
           <p class="k-label">${glos ? G.k : conDatos ? (lang === "es" ? `${n} datos y qué hacer` : `${n} facts and what to do`) : L.keys(n)}</p>
