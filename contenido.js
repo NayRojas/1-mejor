@@ -41,7 +41,7 @@ const SEMANAS = [
         { titulo: "bps", texto: "Puntos básicos: una centésima de punto porcentual. 100 bps equivalen a 1%.", ejemplo: "Si una tasa sube 25 bps, pasa de 5,00% a 5,25%, no a 30%." },
         { titulo: "Benchmark", texto: "Comparar lo que haces con un referente para saber dónde estás y qué mejorar.", ejemplo: "Antes de diseñar el registro de usuarios, revisar cómo lo resuelven otras apps." }
       ],
-      reto: { titulo: "Defiende tu tarea en lenguaje de negocio", texto: "Elige una tarea de tu sprint y explícala en 2 líneas: a qué público objetivo sirve y qué KPI mueve. Preséntala en la daily del viernes." }
+      reto: { titulo: "Defiende tu tarea en lenguaje de negocio", texto: "Elige una tarea de tu sprint y explica en una línea qué KPI mueve. Preséntala en la daily del viernes." }
     },
     en: {
       fechas: "Nov 30 – Dec 04",
@@ -62,7 +62,7 @@ const SEMANAS = [
           { titulo: "bps", texto: "Basis points: one hundredth of a percentage point. 100 bps equal 1%.", ejemplo: "If a rate rises 25 bps, it goes from 5.00% to 5.25%, not to 30%." },
           { titulo: "Benchmark", texto: "Comparing what you do with a reference to know where you stand and what to improve.", ejemplo: "Before designing user sign-up, review how other apps solve it." }
         ],
-        reto: { titulo: "Pitch your task in business terms", texto: "Pick a task from your sprint and explain it in 2 lines: which target audience it serves and which KPI it moves. Present it at Friday's daily." }
+        reto: { titulo: "Pitch your task in business terms", texto: "Pick a task from your sprint and explain in one line which KPI it moves. Present it at Friday's daily." }
       }
     }
   },
